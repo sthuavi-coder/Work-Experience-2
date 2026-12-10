@@ -10,9 +10,11 @@ export default function Dialog({ title, onClose, children, footer }) {
     document.addEventListener('keydown', onKey)
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    const prevFocus = document.activeElement
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = previous
+      prevFocus.focus()  
     }
   }, [onClose])
 
