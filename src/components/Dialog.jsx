@@ -10,17 +10,17 @@ export default function Dialog({ title, onClose, children, footer }) {
     document.addEventListener('keydown', onKey)
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const prevFocus = document.activeElement
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = previous
-      prevFocus.focus()  
     }
   }, [onClose])
 
   useEffect(() => {
+  const prevFocus = document.activeElement
     const first = panelRef.current && panelRef.current.querySelector('input, select, button')
     if (first) first.focus()
+   return () => {prevFocus.focus()}
   }, [])
 
   return (
